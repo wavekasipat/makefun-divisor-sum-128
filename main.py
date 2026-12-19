@@ -153,8 +153,16 @@ def _factor(n, out):
 
 
 def sigma(x):
+    # powers of two first: bit-ops only, no trial loop, no recursion
+    if x & 1 == 0:
+        e = (x & -x).bit_length() - 1
+        x >>= e
+        total = (2 ** (e + 1) - 1)
+        if x == 1:
+            return total
+    else:
+        total = 1
     m = x
-    total = 1
     for p in SMALL_PRIMES:
         if p * p > m:
             break
